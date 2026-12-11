@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metal Constructor — Build Metal Models Bolt by Bolt</title>
+<meta name="description" content="A free 3D building game in your browser. Assemble 96 metal models — locomotives, planes, ships, tanks, rockets and famous landmarks — from plates, bolts, nuts and wheels.">
+<meta property="og:title" content="Metal Constructor — Build Metal Models Bolt by Bolt">
+<meta property="og:description" content="Assemble 96 metal models from plates, bolts and wheels — then watch them come alive. Free in your browser, on PC and phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nextgenpowertoys.github.io/metal-constructor/">
+<meta property="og:image" content="https://nextgenpowertoys.github.io/metal-constructor/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0c0e; --bg2:#121418; --panel:#181b20; --line:#2a2e35;
+    --steel:#c9ced6; --steel-dim:#8c939e; --text:#e8eaed;
+    --brass:#e0a93e; --brass-hi:#ffd76a; --brass-dk:#8a5f18;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+  a{color:var(--brass-hi)}
+  img,video{display:block;max-width:100%}
+  h1,h2,h3{margin:0;font-family:"Russo One",sans-serif;font-weight:400;letter-spacing:.01em;text-wrap:balance}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .gold{background:linear-gradient(180deg,#fffbe9 0%,#ffd76a 42%,#c4852a 66%,#ffeab0 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{text-transform:uppercase;letter-spacing:.28em;font-size:12px;font-weight:500;color:var(--brass)}
+
+  /* hero */
+  .hero{position:relative;min-height:88svh;display:flex;align-items:center;overflow:hidden;
+    background:radial-gradient(60% 70% at 72% 45%,rgba(224,169,62,.10),transparent 70%),linear-gradient(180deg,#0e1013,#0b0c0e)}
+  .hero .art{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:min(64vw,980px);aspect-ratio:4/3;
+    background:url(img/hero-model.jpg) center/cover no-repeat;
+    -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+  .hero .wrap{position:relative;padding:90px 24px 70px;width:100%}
+  .hero .text{max-width:520px}
+  .hero h1{display:inline-block;font-size:clamp(44px,7.2vw,92px);line-height:.95;filter:drop-shadow(0 4px 18px rgba(0,0,0,.8))}
+  .hero .wrap{z-index:2}
+  .hero p{max-width:34rem;font-size:clamp(17px,2.1vw,21px);color:var(--steel);margin:18px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:12px;font-weight:700;font-size:17px;
+    text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+  .btn.play{color:#2a1a04;background:linear-gradient(180deg,#ffe28a,#e0a93e 60%,#b97a1c);
+    box-shadow:0 6px 24px rgba(224,169,62,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+  .btn.play:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(224,169,62,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+  .btn.ghost{color:var(--text);border:1px solid rgba(201,206,214,.35);background:rgba(11,12,14,.45)}
+  .btn.ghost:hover{border-color:var(--steel);background:rgba(11,12,14,.7)}
+  .btn svg{width:20px;height:20px;fill:currentColor}
+  .note{font-size:13px;color:var(--steel-dim)}
+
+  /* stats strip */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+  .stat{padding:26px 8px}
+  .stat b{display:block;font-family:"Russo One";font-size:clamp(26px,4vw,40px);font-weight:400}
+  .stat span{font-size:13px;color:var(--steel-dim);text-transform:uppercase;letter-spacing:.14em}
+  .stat+.stat{border-left:1px solid var(--line)}
+
+  section{padding:88px 0}
+  .head{text-align:center;max-width:44rem;margin:0 auto 46px}
+  .head h2{font-size:clamp(30px,4.4vw,46px);margin-top:10px}
+  .head p{color:var(--steel-dim);font-size:17px;margin:14px 0 0}
+
+  /* trailer */
+  .trailer{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 30px 80px rgba(0,0,0,.6);background:#000;aspect-ratio:16/9}
+  .trailer video{width:100%;height:100%;object-fit:cover}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .step img{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:1px solid var(--line)}
+  .step div{padding:18px 18px 22px}
+  .step i{font-style:normal;font-family:"Russo One";color:var(--brass);font-size:14px;letter-spacing:.1em}
+  .step h3{font-size:20px;margin:6px 0 8px}
+  .step p{margin:0;color:var(--steel-dim);font-size:15px}
+
+  /* shops */
+  .shops{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .shop{padding:22px 22px 20px;border-radius:14px;background:linear-gradient(180deg,#1b1f25,#14171b);border:1px solid var(--line);
+    position:relative;overflow:hidden}
+  .shop::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  .shop h3{font-size:21px}
+  .shop p{margin:8px 0 0;color:var(--steel-dim);font-size:15px}
+
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 34px}
+  .feat h3{font-size:19px;margin:12px 0 6px}
+  .feat p{margin:0;color:var(--steel-dim);font-size:15.5px}
+  .bolt{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#fff3c4,#e0a93e 45%,#7d5413);box-shadow:0 3px 10px rgba(0,0,0,.5),inset 0 -2px 3px rgba(0,0,0,.35)}
+  .bolt svg{width:22px;height:22px;fill:#3a2606}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:14px}
+  .gallery img{border-radius:14px;border:1px solid var(--line);width:100%;height:100%;object-fit:cover}
+  .gallery .big{grid-row:span 2}
+
+  /* final cta */
+  .final{text-align:center;background:
+      radial-gradient(70% 90% at 50% 0%,rgba(224,169,62,.16),transparent 70%),var(--bg2);
+    border-top:1px solid var(--line)}
+  .final h2{font-size:clamp(32px,5vw,54px)}
+  .final p{color:var(--steel-dim);font-size:17px;margin:14px auto 0;max-width:32rem}
+  .final .cta{justify-content:center}
+
+  footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--steel-dim);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:var(--steel);text-decoration:none}
+  footer a:hover{color:var(--brass-hi)}
+
+  @media (max-width:900px){
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .shops,.features{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:620px){
+    section{padding:64px 0}
+    .hero{min-height:auto;align-items:flex-start}
+    .hero .art{position:relative;right:auto;top:auto;transform:none;width:118%;margin:0 -9% -8%}
+    .hero{flex-direction:column}
+    .hero .wrap{padding-top:10px}
+    .stats .wrap{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(3){border-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .steps,.shops,.features{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr}
+    .gallery .big{grid-row:auto}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="art" role="img" aria-label="A steam locomotive built from metal construction parts"></div>
+  <div class="wrap"><div class="text">
+    <div class="eyebrow">Free 3D building game</div>
+    <h1 class="gold">Metal<br>Constructor</h1>
+    <p>Build real-looking metal models bolt by bolt — steam locomotives, planes, ships, tanks, rockets and famous landmarks. Then watch them come alive.</p>
+    <div class="cta">
+      <a class="btn play" href="https://www.crazygames.com/game/metal-constructor" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        Play free on CrazyGames
+      </a>
+      <a class="btn ghost" href="#trailer">Watch the trailer</a>
+    </div>
+    <p class="note">No download · runs in your browser on PC, tablet and phone</p>
+  </div></div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b class="gold">96</b><span>models</span></div>
+    <div class="stat"><b class="gold">6</b><span>shops</span></div>
+    <div class="stat"><b class="gold">1–5★</b><span>difficulty</span></div>
+    <div class="stat"><b class="gold">6</b><span>languages</span></div>
+  </div>
+</div>
+
+<section id="trailer">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">See it in action</div>
+      <h2>Every part clicks into place</h2>
+    </div>
+    <div class="trailer">
+      <video src="video/trailer.mp4" poster="img/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Metal Constructor gameplay trailer"></video>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">How it works</div>
+      <h2>From the box to a working machine</h2>
+      <p>Just like the metal construction sets you may remember — without losing a single bolt under the sofa.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><img src="img/shot-mall.jpg" alt="The shopping mall with six themed shops" loading="lazy"><div><i>01</i><h3>Visit the mall</h3><p>Walk into one of six themed shops: roads, rails, military, sky and space, sea, and buildings.</p></div></div>
+      <div class="step"><img src="img/shot-shop.jpg" alt="Shelves of model boxes in a shop" loading="lazy"><div><i>02</i><h3>Pick a box</h3><p>Choose a construction set from the shelf. Harder sets unlock as you build the easier ones.</p></div></div>
+      <div class="step"><img src="img/shot-build.jpg" alt="Building an airplane in the workshop" loading="lazy"><div><i>03</i><h3>Build bolt by bolt</h3><p>Take parts from the wooden parts box and place them on the glowing spots, from the bottom up.</p></div></div>
+      <div class="step"><img src="img/shot-done.jpg" alt="A finished toy car driving away" loading="lazy"><div><i>04</i><h3>Bring it to life</h3><p>Wheels turn, propellers spin, steam puffs. Then place your model on its shelf in the collection vault.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="shops" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Six shops · 16 models each</div>
+      <h2>What will you build first?</h2>
+    </div>
+    <div class="shops">
+      <div class="shop" style="--c:#e0a93e"><h3>Roads</h3><p>Vintage cars, a London cab, a fire engine, buses, a racing roadster and more.</p></div>
+      <div class="shop" style="--c:#c9ced6"><h3>Rails &amp; construction</h3><p>Steam and electric locomotives, an excavator, a bulldozer, cranes and trucks.</p></div>
+      <div class="shop" style="--c:#7f9a5a"><h3>Military</h3><p>Tanks, armoured vehicles, attack helicopters and fighter jets.</p></div>
+      <div class="shop" style="--c:#5b8fd6"><h3>Sky &amp; space</h3><p>Biplanes, Concorde, an airship, a hot-air balloon, the ISS and a Mars rover.</p></div>
+      <div class="shop" style="--c:#3fa3a8"><h3>Sea</h3><p>A sailing frigate, a paddle steamer, a nuclear icebreaker and a bathyscaphe.</p></div>
+      <div class="shop" style="--c:#b46a4a"><h3>Buildings</h3><p>The Eiffel Tower, Big Ben, the Colosseum, Tower Bridge, the Golden Gate and more.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Why players love it</div>
+      <h2>Relaxing, satisfying, surprisingly deep</h2>
+    </div>
+    <div class="features">
+      <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/></svg></div><h3>Real construction parts</h3><p>Perforated plates and strips, bent panels, bolts and nuts in real holes, axles, wheels and pulleys.</p></div>
+      <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div><h3>From easy to expert</h3><p>Every model is rated 1 to 5 stars. Start with a toy car and work up to 120-part masterpieces.</p></div>
+      <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8h-3a5 5 0 1 1-5-5V4z"/></svg></div><h3>Models that move</h3><p>Finished machines come alive with sound and motion: engines rumble, rotors spin, steam whistles blow.</p></div>
+      <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M4 6h16v3H4zm0 5h16v3H4zm0 5h10v3H4z"/></svg></div><h3>Your own collection</h3><p>Every model you finish takes its place on a lit shelf in your vault, with its own brass nameplate.</p></div>
+      <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm6.9 8h-3a15 15 0 0 0-1.4-5.6A7 7 0 0 1 18.9 11zM12 5c.9 1.2 1.7 3.4 1.9 6h-3.8c.2-2.6 1-4.8 1.9-6zM9.5 5.4A15 15 0 0 0 8.1 11h-3a7 7 0 0 1 4.4-5.6zM5.1 13h3a15 15 0 0 0 1.4 5.6A7 7 0 0 1 5.1 13zM12 19c-.9-1.2-1.7-3.4-1.9-6h3.8c-.2 2.6-1 4.8-1.9 6zm2.5-.4a15 15 0 0 0 1.4-5.6h3a7 7 0 0 1-4.4 5.6z"/></svg></div><h3>Six languages</h3><p>English, Russian, Spanish, French, Portuguese and Turkish — picked automatically from your device.</p></div>
+      <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5z"/></svg></div><h3>PC, tablet or phone</h3><p>Mouse or touch, landscape or portrait. Your progress is saved and waits for you next time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="gallery">
+      <img class="big" src="img/shot-build.jpg" alt="Airplane taking shape in the workshop" loading="lazy">
+      <img src="img/shot-box.jpg" alt="A motorcycle set opened on the table" loading="lazy">
+      <img src="img/shot-done.jpg" alt="A finished toy car" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="gold">Ready to grab a wrench?</h2>
+    <p>Metal Constructor is free to play in your browser. No download, no sign-up.</p>
+    <div class="cta">
+      <a class="btn play" href="https://www.crazygames.com/game/metal-constructor" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        Play free on CrazyGames
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 NextGenPowerToys · Metal Constructor</span>
+    <span><a href="mailto:nextgenpowertoys@gmail.com">nextgenpowertoys@gmail.com</a> · <a href="https://nextgenpowertoys.github.io/">More games</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
