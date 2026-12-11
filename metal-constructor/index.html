@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Constructor — Build Metal Models Bolt by Bolt</title>
-<meta name="description" content="A free 3D building game in your browser. Assemble 96 metal models — locomotives, planes, ships, tanks, rockets and famous landmarks — from plates, bolts, nuts and wheels.">
+<meta name="description" content="A free 3D building game in your browser. Assemble 97 metal models — locomotives, planes, ships, tanks, rockets, engines and famous landmarks — from plates, bolts, nuts and wheels.">
 <meta property="og:title" content="Metal Constructor — Build Metal Models Bolt by Bolt">
-<meta property="og:description" content="Assemble 96 metal models from plates, bolts and wheels — then watch them come alive. Free in your browser, on PC and phone.">
+<meta property="og:description" content="Assemble 97 metal models from plates, bolts and wheels — then watch them come alive. Free in your browser, on PC and phone.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nextgenpowertoys.github.io/metal-constructor/">
 <meta property="og:image" content="https://nextgenpowertoys.github.io/metal-constructor/img/og.jpg">
@@ -73,6 +73,9 @@
   .trailer{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
     box-shadow:0 30px 80px rgba(0,0,0,.6);background:#000;aspect-ratio:16/9}
   .trailer video{width:100%;height:100%;object-fit:cover}
+  .trailer.portrait{aspect-ratio:2/3;max-width:520px;margin:0 auto}
+  .snd{position:absolute;right:14px;bottom:14px;padding:9px 14px;border-radius:10px;border:1px solid rgba(255,215,106,.5);
+    background:rgba(11,12,14,.7);color:var(--brass-hi);font:500 14px "Rubik",sans-serif;cursor:pointer}
 
   /* steps */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -90,6 +93,8 @@
   .shop::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
   .shop h3{font-size:21px}
   .shop p{margin:8px 0 0;color:var(--steel-dim);font-size:15px}
+  .shop.wide{margin-top:14px}
+  .new{font:500 11px "Rubik",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#2a1a04;background:var(--brass);padding:3px 8px;border-radius:6px;vertical-align:middle;margin-left:6px}
 
   /* features */
   .features{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 34px}
@@ -99,10 +104,24 @@
     background:radial-gradient(circle at 35% 30%,#fff3c4,#e0a93e 45%,#7d5413);box-shadow:0 3px 10px rgba(0,0,0,.5),inset 0 -2px 3px rgba(0,0,0,.35)}
   .bolt svg{width:22px;height:22px;fill:#3a2606}
 
+  /* vault */
+  .vault{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .vault figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .vault img{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:1px solid var(--line)}
+  .vault figcaption{padding:18px 20px 22px}
+  .vault h3{font-size:21px;margin-bottom:6px}
+  .vault p{margin:0;color:var(--steel-dim);font-size:15.5px}
+  .soon{margin-top:18px;padding:26px 26px 28px;border-radius:16px;border:1px dashed rgba(224,169,62,.55);
+    background:radial-gradient(80% 120% at 0% 0%,rgba(224,169,62,.12),transparent 60%),var(--panel)}
+  .soon h3{font-size:24px;margin:12px 0 6px}
+  .soon p{margin:0;color:var(--steel);font-size:16px;max-width:46rem}
+
   /* gallery */
-  .gallery{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:14px}
-  .gallery img{border-radius:14px;border:1px solid var(--line);width:100%;height:100%;object-fit:cover}
-  .gallery .big{grid-row:span 2}
+  .models{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .models figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .models img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .models figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;font:400 20px "Russo One",sans-serif;
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.75))}
 
   /* final cta */
   .final{text-align:center;background:
@@ -131,8 +150,7 @@
     .stat:nth-child(3){border-left:0}
     .stat:nth-child(n+3){border-top:1px solid var(--line)}
     .steps,.shops,.features{grid-template-columns:1fr}
-    .gallery{grid-template-columns:1fr}
-    .gallery .big{grid-row:auto}
+    .models,.vault{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -158,8 +176,8 @@
 
 <div class="stats">
   <div class="wrap">
-    <div class="stat"><b class="gold">96</b><span>models</span></div>
-    <div class="stat"><b class="gold">6</b><span>shops</span></div>
+    <div class="stat"><b class="gold">97</b><span>models</span></div>
+    <div class="stat"><b class="gold">7</b><span>shops</span></div>
     <div class="stat"><b class="gold">1–5★</b><span>difficulty</span></div>
     <div class="stat"><b class="gold">6</b><span>languages</span></div>
   </div>
@@ -171,8 +189,9 @@
       <div class="eyebrow">See it in action</div>
       <h2>Every part clicks into place</h2>
     </div>
-    <div class="trailer">
-      <video src="video/trailer.mp4" poster="img/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Metal Constructor gameplay trailer"></video>
+    <div class="trailer" id="trailerBox">
+      <video id="trailerVid" autoplay muted loop playsinline preload="metadata" aria-label="Metal Constructor gameplay trailer"></video>
+      <button class="snd" id="sndBtn" type="button" aria-label="Turn sound on">🔇 Sound on</button>
     </div>
   </div>
 </section>
@@ -185,7 +204,7 @@
       <p>Just like the metal construction sets you may remember — without losing a single bolt under the sofa.</p>
     </div>
     <div class="steps">
-      <div class="step"><img src="img/shot-mall.jpg" alt="The shopping mall with six themed shops" loading="lazy"><div><i>01</i><h3>Visit the mall</h3><p>Walk into one of six themed shops: roads, rails, military, sky and space, sea, and buildings.</p></div></div>
+      <div class="step"><img src="img/shot-mall.jpg" alt="The shopping mall with six themed shops" loading="lazy"><div><i>01</i><h3>Visit the mall</h3><p>Walk into one of seven themed shops: roads, rails, military, sky and space, sea, buildings and engines.</p></div></div>
       <div class="step"><img src="img/shot-shop.jpg" alt="Shelves of model boxes in a shop" loading="lazy"><div><i>02</i><h3>Pick a box</h3><p>Choose a construction set from the shelf. Harder sets unlock as you build the easier ones.</p></div></div>
       <div class="step"><img src="img/shot-build.jpg" alt="Building an airplane in the workshop" loading="lazy"><div><i>03</i><h3>Build bolt by bolt</h3><p>Take parts from the wooden parts box and place them on the glowing spots, from the bottom up.</p></div></div>
       <div class="step"><img src="img/shot-done.jpg" alt="A finished toy car driving away" loading="lazy"><div><i>04</i><h3>Bring it to life</h3><p>Wheels turn, propellers spin, steam puffs. Then place your model on its shelf in the collection vault.</p></div></div>
@@ -196,7 +215,7 @@
 <section id="shops" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow">Six shops · 16 models each</div>
+      <div class="eyebrow">Seven shops · 97 models</div>
       <h2>What will you build first?</h2>
     </div>
     <div class="shops">
@@ -206,6 +225,28 @@
       <div class="shop" style="--c:#5b8fd6"><h3>Sky &amp; space</h3><p>Biplanes, Concorde, an airship, a hot-air balloon, the ISS and a Mars rover.</p></div>
       <div class="shop" style="--c:#3fa3a8"><h3>Sea</h3><p>A sailing frigate, a paddle steamer, a nuclear icebreaker and a bathyscaphe.</p></div>
       <div class="shop" style="--c:#b46a4a"><h3>Buildings</h3><p>The Eiffel Tower, Big Ben, the Colosseum, Tower Bridge, the Golden Gate and more.</p></div>
+    </div>
+    <div class="shop wide" style="--c:#b3221c"><h3>Engines <span class="new">New</span></h3><p>An open V8 with 218 parts — watch the crankshaft turn, pistons pump and valves open. More engines are coming soon.</p></div>
+  </div>
+</section>
+
+<section id="vault">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Your collection vault</div>
+      <h2>Show off what you've built</h2>
+      <p>Every finished model gets its own lit shelf and brass nameplate in the vault of its shop.</p>
+    </div>
+    <div class="vault">
+      <figure><img src="img/vault.jpg" alt="Shelves of finished ships in the sea collection vault, with a share button by a nameplate" loading="lazy">
+        <figcaption><h3>Share any model with friends</h3><p>Tap the share button next to a nameplate — or on the turntable — and send your model through WhatsApp, Messenger or any app on your phone.</p></figcaption></figure>
+      <figure><img src="img/shared.jpg" alt="A paddle steamer shared by a friend, running on the turntable" loading="lazy">
+        <figcaption><h3>Friends see it working</h3><p>Your friend opens the link and sees your model come alive on the turntable, in your colours — and can start building their own.</p></figcaption></figure>
+    </div>
+    <div class="soon">
+      <span class="new">Coming soon</span>
+      <h3>Your own personal model</h3>
+      <p>Send us your drawing or a photo — of your car, your boat, your favourite machine — and get it as a personal Metal Constructor set to build and keep in your vault.</p>
     </div>
   </div>
 </section>
@@ -218,7 +259,7 @@
     </div>
     <div class="features">
       <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/></svg></div><h3>Real construction parts</h3><p>Perforated plates and strips, bent panels, bolts and nuts in real holes, axles, wheels and pulleys.</p></div>
-      <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div><h3>From easy to expert</h3><p>Every model is rated 1 to 5 stars. Start with a toy car and work up to 120-part masterpieces.</p></div>
+      <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div><h3>From easy to expert</h3><p>Every model is rated 1 to 5 stars. Start with a toy car and work up to the 218-part V8 engine.</p></div>
       <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8h-3a5 5 0 1 1-5-5V4z"/></svg></div><h3>Models that move</h3><p>Finished machines come alive with sound and motion: engines rumble, rotors spin, steam whistles blow.</p></div>
       <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M4 6h16v3H4zm0 5h16v3H4zm0 5h10v3H4z"/></svg></div><h3>Your own collection</h3><p>Every model you finish takes its place on a lit shelf in your vault, with its own brass nameplate.</p></div>
       <div class="feat"><div class="bolt"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm6.9 8h-3a15 15 0 0 0-1.4-5.6A7 7 0 0 1 18.9 11zM12 5c.9 1.2 1.7 3.4 1.9 6h-3.8c.2-2.6 1-4.8 1.9-6zM9.5 5.4A15 15 0 0 0 8.1 11h-3a7 7 0 0 1 4.4-5.6zM5.1 13h3a15 15 0 0 0 1.4 5.6A7 7 0 0 1 5.1 13zM12 19c-.9-1.2-1.7-3.4-1.9-6h3.8c-.2 2.6-1 4.8-1.9 6zm2.5-.4a15 15 0 0 0 1.4-5.6h3a7 7 0 0 1-4.4 5.6z"/></svg></div><h3>Six languages</h3><p>English, Russian, Spanish, French, Portuguese and Turkish — picked automatically from your device.</p></div>
@@ -229,10 +270,15 @@
 
 <section id="gallery" style="padding-top:0">
   <div class="wrap">
-    <div class="gallery">
-      <img class="big" src="img/shot-build.jpg" alt="Airplane taking shape in the workshop" loading="lazy">
-      <img src="img/shot-box.jpg" alt="A motorcycle set opened on the table" loading="lazy">
-      <img src="img/shot-done.jpg" alt="A finished toy car" loading="lazy">
+    <div class="head">
+      <div class="eyebrow">Masterpieces</div>
+      <h2>Can you build these?</h2>
+    </div>
+    <div class="models">
+      <figure><img src="img/model-frigate.jpg" alt="Sailing frigate on the slipway" loading="lazy"><figcaption>Sailing frigate</figcaption></figure>
+      <figure><img src="img/model-paddle.jpg" alt="Paddle steamer" loading="lazy"><figcaption>Paddle steamer</figcaption></figure>
+      <figure><img src="img/model-v8.jpg" alt="Open V8 engine" loading="lazy"><figcaption>V8 engine</figcaption></figure>
+      <figure><img src="img/model-iss.jpg" alt="International Space Station in orbit" loading="lazy"><figcaption>Space station</figcaption></figure>
     </div>
   </div>
 </section>
@@ -257,5 +303,22 @@
   </div>
 </footer>
 
+<script>
+(() => {
+  // PC browser → landscape trailer, phone → portrait trailer
+  const v = document.getElementById('trailerVid'), box = document.getElementById('trailerBox'), btn = document.getElementById('sndBtn');
+  const mq = matchMedia('(max-width: 820px) and (orientation: portrait), (max-width: 560px)');
+  let cur = null;
+  const pick = () => {
+    const portrait = mq.matches; if (portrait === cur) return; cur = portrait;
+    box.classList.toggle('portrait', portrait);
+    v.poster = portrait ? 'img/poster-portrait.jpg' : 'img/poster-landscape.jpg';
+    v.src = portrait ? 'video/trailer-portrait.mp4' : 'video/trailer-landscape.mp4';
+    v.play().catch(() => {});
+  };
+  pick(); (mq.addEventListener ? mq.addEventListener('change', pick) : mq.addListener(pick));
+  btn.onclick = () => { v.muted = !v.muted; if (!v.muted) v.play().catch(() => {}); btn.textContent = v.muted ? '🔇 Sound on' : '🔊 Sound off'; };
+})();
+</script>
 </body>
 </html>
