@@ -159,6 +159,17 @@
   #langPick:focus-visible{outline:2px solid var(--brass)}
   html[lang=ru] .hero h1{font-size:clamp(34px,5.2vw,66px)}
   html[lang=fr] .btn,html[lang=pt] .btn,html[lang=es] .btn{white-space:normal}
+  html[dir=rtl] #langPick{right:auto;left:16px}
+  html[dir=rtl] .hero .art{right:auto;left:-4%;transform:translateY(-50%) scaleX(-1)}
+  html[lang=he] h1,html[lang=he] h2,html[lang=he] h3,html[lang=he] .gold{font-family:Rubik,sans-serif;font-weight:700}
+  html[lang=he] .eyebrow{letter-spacing:.08em}
+  html[dir=rtl] .stat+.stat{border-left:0;border-right:1px solid var(--line)}
+  html[dir=rtl] .snd{right:auto;left:14px}
+  html[dir=rtl] .shop::before{left:auto;right:0}
+  html[dir=rtl] .new{margin-left:0;margin-right:6px}
+  .stat b{direction:ltr;unicode-bidi:isolate}
+  @media (max-width:620px){html[dir=rtl] .stat:nth-child(3){border-right:0}}
+  @media (max-width:900px){html[dir=rtl] .hero .art{left:auto;transform:scaleX(-1)}}
 </style>
 </head>
 <body>

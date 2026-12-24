@@ -1,8 +1,8 @@
-/* Metal Constructor site: EN (in the HTML), RU, ES, PT, FR.
+/* Metal Constructor site: EN (in the HTML), RU, ES, PT, FR, HE (right-to-left).
    Language = ?lang=xx, else the visitor's saved choice, else the browser/OS language list, else English.
    Text nodes and alt / aria-label are translated by their English text, so the HTML stays plain English for search engines. */
 (() => {
-  const LANGS = {en: 'English', ru: 'Русский', es: 'Español', pt: 'Português', fr: 'Français'};
+  const LANGS = {en: 'English', ru: 'Русский', es: 'Español', pt: 'Português', fr: 'Français', he: 'עברית'};
   const D = {
     ru: {
       'Turn sound off': 'Выключить звук',
@@ -234,6 +234,102 @@
       'A steam locomotive built from metal construction parts': 'Une locomotive à vapeur faite de pièces de construction en métal',
       'Language': 'Langue',
     },
+    he: {
+      "Metal Constructor — Build Metal Models Bolt by Bolt": "קונסטרוקטור מתכת — בונים דגמי מתכת בורג אחר בורג",
+      "A free 3D building game in your browser. Assemble 112 metal models — locomotives, planes, ships, tanks, rockets, engines and famous landmarks — from plates, bolts, nuts and wheels.": "משחק בנייה תלת־ממדי חינמי בדפדפן. הרכיבו 112 דגמי מתכת — קטרים, מטוסים, ספינות, טנקים, טילים, מנועים ומבנים מפורסמים — מלוחות, ברגים, אומים וגלגלים.",
+      "Free 3D building game": "משחק בנייה תלת־ממדי חינמי",
+      "Metal": "קונסטרוקטור",
+      "Constructor": "מתכת",
+      "Build real-looking metal models bolt by bolt — steam locomotives, planes, ships, tanks, rockets and famous landmarks. Then watch them come alive.": "בנו דגמי מתכת מציאותיים בורג אחר בורג — קטרי קיטור, מטוסים, ספינות, טנקים, טילים ומבנים מפורסמים. ואז צפו בהם מתעוררים לחיים.",
+      "Play free on CrazyGames": "שחקו בחינם ב־CrazyGames",
+      "Watch the trailer": "לצפייה בטריילר",
+      "No download · runs in your browser on PC, tablet and phone": "בלי הורדה · פועל בדפדפן במחשב, בטאבלט ובטלפון",
+      "models": "דגמים",
+      "shops": "חנויות",
+      "difficulty": "רמת קושי",
+      "languages": "שפות",
+      "See it in action": "ככה זה נראה",
+      "Every part clicks into place": "כל חלק נכנס למקומו",
+      "Metal Constructor gameplay trailer": "טריילר המשחק קונסטרוקטור מתכת",
+      "Turn sound on": "הפעלת צליל",
+      "Turn sound off": "השתקה",
+      "🔇 Sound on": "🔇 הפעלת צליל",
+      "🔊 Sound off": "🔊 השתקה",
+      "How it works": "איך זה עובד",
+      "From the box to a working machine": "מהקופסה למכונה שעובדת",
+      "Just like the metal construction sets you may remember — without losing a single bolt under the sofa.": "בדיוק כמו ערכות המתכת שאולי זוכרים מהילדות — בלי לאבד אף בורג מתחת לספה.",
+      "Visit the mall": "היכנסו לקניון",
+      "Walk into one of seven themed shops: roads, rails, military, sky and space, sea, buildings and engines.": "בחרו אחת משבע חנויות: כבישים, רכבות, צבא, שמיים וחלל, ים, מבנים ומנועים.",
+      "Pick a box": "בחרו קופסה",
+      "Choose a construction set from the shelf. Harder sets unlock as you build the easier ones.": "קחו ערכה מהמדף. ערכות קשות יותר נפתחות כשמסיימים את הקלות.",
+      "Build bolt by bolt": "בנו בורג אחר בורג",
+      "Take parts from the wooden parts box and place them on the glowing spots, from the bottom up.": "קחו חלקים מארגז העץ והניחו אותם על הנקודות הזוהרות, מלמטה למעלה.",
+      "Bring it to life": "הפיחו בו חיים",
+      "Wheels turn, propellers spin, steam puffs. Then place your model on its shelf in the collection vault.": "הגלגלים מסתובבים, המדחפים חגים, הקיטור מתמר. ואז הדגם עולה למדף שלו בכספת האוסף.",
+      "The shopping mall with full shop windows and the armillary sphere in the middle": "הקניון עם חלונות ראווה מלאים וכדור ארמילרי במרכז",
+      "Shelves of model boxes in a shop": "מדפים עם קופסאות דגמים בחנות",
+      "Building the Statue of Liberty step by step, with the parts box on the right": "בניית פסל החירות שלב אחר שלב, עם ארגז החלקים מימין",
+      "A finished radar plane on the runway, propellers spinning": "מטוס מכ״ם מוכן על המסלול, המדחפים מסתובבים",
+      "Seven shops · 112 models": "שבע חנויות · 112 דגמים",
+      "What will you build first?": "מה תבנו קודם?",
+      "Roads": "כבישים",
+      "Vintage cars, a London cab, a fire engine, buses, a racing roadster and more.": "מכוניות וינטג׳, מונית לונדונית, כבאית, אוטובוסים, רודסטר מירוץ ועוד.",
+      "Rails & construction": "רכבות ובנייה",
+      "Steam and electric locomotives, an excavator, a bulldozer, cranes and trucks.": "קטרי קיטור וקטרים חשמליים, מחפר, דחפור, מנופים ומשאיות.",
+      "Military": "צבא",
+      "Tanks, armoured vehicles, attack helicopters and fighter jets.": "טנקים, רכבים משוריינים, מסוקי קרב ומטוסי קרב.",
+      "Sky & space": "שמיים וחלל",
+      "Biplanes, Concorde, an airship, a hot-air balloon, the ISS and a Mars rover.": "דו־כנפיים, קונקורד, ספינת אוויר, כדור פורח, תחנת החלל ורכב מאדים.",
+      "Sea": "ים",
+      "A sailing frigate, a paddle steamer, a nuclear icebreaker and a bathyscaphe.": "פריגטת מפרשים, ספינת קיטור עם גלגלי משוטים, שוברת קרח גרעינית ובתיסקף.",
+      "Buildings": "מבנים",
+      "The Eiffel Tower, Big Ben, the Colosseum, Tower Bridge, the Golden Gate and more.": "מגדל אייפל, ביג בן, הקולוסיאום, גשר המצודה, גשר שער הזהב ועוד.",
+      "Engines": "מנועים",
+      "New": "חדש",
+      "An open V8 with 218 parts — watch the crankshaft turn, pistons pump and valves open. More engines are coming soon.": "מנוע V8 פתוח עם 218 חלקים — צפו בגל הארכובה מסתובב, בבוכנות עולות ויורדות ובשסתומים נפתחים. מנועים נוספים בקרוב.",
+      "Your collection vault": "כספת האוסף שלכם",
+      "Show off what you've built": "הציגו את מה שבניתם",
+      "Every finished model gets its own lit shelf and brass nameplate in the vault of its shop.": "כל דגם מוכן מקבל מדף מואר ושלט פליז משלו בכספת של החנות שלו.",
+      "Shelves of finished ships in the sea collection vault, with a share button by a nameplate": "מדפים עם ספינות מוכנות בכספת הים, וכפתור שיתוף ליד שלט",
+      "Share any model with friends": "שתפו כל דגם עם חברים",
+      "Tap the share button next to a nameplate — or on the turntable — and send your model through WhatsApp, Messenger or any app on your phone.": "הקישו על כפתור השיתוף ליד השלט — או על הבמה המסתובבת — ושלחו את הדגם בוואטסאפ, במסנג׳ר או בכל אפליקציה בטלפון.",
+      "A paddle steamer shared by a friend, running on the turntable": "ספינת קיטור ששיתף חבר, פועלת על הבמה המסתובבת",
+      "Friends see it working": "החברים רואים אותו פועל",
+      "Your friend opens the link and sees your model come alive on the turntable, in your colours — and can start building their own.": "החבר פותח את הקישור ורואה את הדגם שלכם מתעורר לחיים על הבמה, בצבעים שלכם — ויכול להתחיל לבנות משלו.",
+      "Coming soon": "בקרוב",
+      "Your own personal model": "דגם אישי משלכם",
+      "Send us your drawing or a photo — of your car, your boat, your favourite machine — and get it as a personal Metal Constructor set to build and keep in your vault.": "שלחו לנו ציור או תמונה — של המכונית, הסירה או המכונה האהובה עליכם — וקבלו ערכת קונסטרוקטור מתכת אישית לבנות ולשמור בכספת.",
+      "Why players love it": "למה שחקנים אוהבים אותו",
+      "Relaxing, satisfying, surprisingly deep": "מרגיע, מספק ועמוק להפתיע",
+      "Real construction parts": "חלקי בנייה אמיתיים",
+      "Perforated plates and strips, bent panels, bolts and nuts in real holes, axles, wheels and pulleys.": "לוחות ופסים מחוררים, פנלים מכופפים, ברגים ואומים בחורים אמיתיים, צירים, גלגלים וגלגלות.",
+      "From easy to expert": "מקל למומחה",
+      "Every model is rated 1 to 5 stars. Start with a toy car and work up to the 218-part V8 engine.": "כל דגם מדורג בין 1 ל־5 כוכבים. מתחילים במכונית צעצוע ומגיעים עד מנוע V8 עם 218 חלקים.",
+      "Models that move": "דגמים שזזים",
+      "Finished machines come alive with sound and motion: engines rumble, rotors spin, steam whistles blow.": "המכונות המוכנות מתעוררות עם צליל ותנועה: מנועים רועמים, רוטורים מסתובבים, משרוקיות קיטור צופרות.",
+      "Your own collection": "אוסף משלכם",
+      "Every model you finish takes its place on a lit shelf in your vault, with its own brass nameplate.": "כל דגם שמסיימים תופס מקום על מדף מואר בכספת, עם שלט פליז משלו.",
+      "Six languages": "שש שפות",
+      "English, Russian, Spanish, French, Portuguese and Turkish — picked automatically from your device.": "אנגלית, רוסית, ספרדית, צרפתית, פורטוגזית וטורקית — נבחרות אוטומטית לפי המכשיר.",
+      "PC, tablet or phone": "מחשב, טאבלט או טלפון",
+      "Mouse or touch, landscape or portrait. Your progress is saved and waits for you next time.": "עכבר או מגע, לרוחב או לאורך. ההתקדמות נשמרת ומחכה לכם בפעם הבאה.",
+      "Masterpieces": "יצירות מופת",
+      "Can you build these?": "תצליחו לבנות את אלה?",
+      "Sailing frigate": "פריגטת מפרשים",
+      "Paddle steamer": "ספינת קיטור",
+      "V8 engine": "מנוע V8",
+      "Space station": "תחנת חלל",
+      "Sailing frigate on the slipway": "פריגטת מפרשים על המספנה",
+      "Open V8 engine": "מנוע V8 פתוח",
+      "International Space Station in orbit": "תחנת החלל הבינלאומית במסלול",
+      "Ready to grab a wrench?": "מוכנים להרים מפתח ברגים?",
+      "Metal Constructor is free to play in your browser. No download, no sign-up.": "קונסטרוקטור מתכת הוא משחק חינמי בדפדפן. בלי הורדה ובלי הרשמה.",
+      "© 2026 NextGenPowerToys · Metal Constructor": "© 2026 NextGenPowerToys · קונסטרוקטור מתכת",
+      "More games": "משחקים נוספים",
+      "Privacy Policy": "מדיניות פרטיות",
+      "A steam locomotive built from metal construction parts": "קטר קיטור שנבנה מחלקי קונסטרוקטור ממתכת",
+      "Language": "שפה",
+    },
   };
   const norm = s => s.replace(/\s+/g, ' ').trim();
   const pick = () => {
@@ -245,6 +341,7 @@
       if (LANGS[c]) return c;
       if (['uk', 'be', 'kk'].includes(c)) return 'ru';
       if (c === 'gl' || c === 'ca') return 'es';
+      if (c === 'iw') return 'he';
     }
     return 'en';
   };
@@ -260,7 +357,7 @@
   window.MC_T = s => (D[document.documentElement.lang] || {})[s] || s;
   const apply = lang => {
     const d = D[lang] || {};
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
     for (const [n, k, orig] of texts) n.nodeValue = d[k] ? orig.replace(/\S[\s\S]*\S|\S/, () => d[k]) : orig;
     for (const [el, a, orig] of attrs) el.setAttribute(a, d[norm(orig)] || orig);
     document.title = d[title0] || title0;
