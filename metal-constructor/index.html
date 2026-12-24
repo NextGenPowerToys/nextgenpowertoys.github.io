@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Constructor — Build Metal Models Bolt by Bolt</title>
-<meta name="description" content="A free 3D building game in your browser. Assemble 97 metal models — locomotives, planes, ships, tanks, rockets, engines and famous landmarks — from plates, bolts, nuts and wheels.">
+<meta name="description" content="A free 3D building game in your browser. Assemble 112 metal models — locomotives, planes, ships, tanks, rockets, engines and famous landmarks — from plates, bolts, nuts and wheels.">
 <meta property="og:title" content="Metal Constructor — Build Metal Models Bolt by Bolt">
-<meta property="og:description" content="Assemble 97 metal models from plates, bolts and wheels — then watch them come alive. Free in your browser, on PC and phone.">
+<meta property="og:description" content="Assemble 112 metal models from plates, bolts and wheels — then watch them come alive. Free in your browser, on PC and phone.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nextgenpowertoys.github.io/metal-constructor/">
 <meta property="og:image" content="https://nextgenpowertoys.github.io/metal-constructor/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
+<script src="i18n.js" defer></script>
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,6 +154,11 @@
     .models,.vault{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  #langPick{position:absolute;top:16px;right:16px;z-index:20;font:500 14px Rubik,sans-serif;color:var(--steel);background:rgba(12,13,15,.75);
+    border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  #langPick:focus-visible{outline:2px solid var(--brass)}
+  html[lang=ru] .hero h1{font-size:clamp(34px,5.2vw,66px)}
+  html[lang=fr] .btn,html[lang=pt] .btn,html[lang=es] .btn{white-space:normal}
 </style>
 </head>
 <body>
@@ -176,7 +182,7 @@
 
 <div class="stats">
   <div class="wrap">
-    <div class="stat"><b class="gold">97</b><span>models</span></div>
+    <div class="stat"><b class="gold">112</b><span>models</span></div>
     <div class="stat"><b class="gold">7</b><span>shops</span></div>
     <div class="stat"><b class="gold">1–5★</b><span>difficulty</span></div>
     <div class="stat"><b class="gold">6</b><span>languages</span></div>
@@ -215,7 +221,7 @@
 <section id="shops" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow">Seven shops · 97 models</div>
+      <div class="eyebrow">Seven shops · 112 models</div>
       <h2>What will you build first?</h2>
     </div>
     <div class="shops">
@@ -317,7 +323,10 @@
     v.play().catch(() => {});
   };
   pick(); (mq.addEventListener ? mq.addEventListener('change', pick) : mq.addListener(pick));
-  btn.onclick = () => { v.muted = !v.muted; if (!v.muted) v.play().catch(() => {}); btn.textContent = v.muted ? '🔇 Sound on' : '🔊 Sound off'; };
+  const T = k => (window.MC_T ? MC_T(k) : k);
+  const label = () => { btn.textContent = T(v.muted ? '🔇 Sound on' : '🔊 Sound off'); btn.setAttribute('aria-label', T(v.muted ? 'Turn sound on' : 'Turn sound off')); };
+  btn.onclick = () => { v.muted = !v.muted; if (!v.muted) v.play().catch(() => {}); label(); };
+  document.addEventListener('mc-lang', label);
 })();
 </script>
 </body>
